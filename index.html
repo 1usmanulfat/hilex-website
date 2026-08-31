@@ -1,486 +1,339 @@
-<!DOCTYPE html>
+><!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>HILEX Automotive Paint Formula System</title>
+<title>HILEX Formula System</title>
 
 <style>
-:root {
-  --bg: #e8ebf1;
-  --navy: #172945;
-  --navy-dark: #0e1d34;
-  --red: #ed2635;
-  --text: #1c2b42;
-  --muted: #647184;
-  --border: #c7cfda;
-  --white: #ffffff;
-  --green: #1ba567;
+:root{
+  --bg:#e8ebf1;
+  --navy:#172945;
+  --red:#ed2635;
+  --white:#ffffff;
+  --border:#c7cfda;
+  --text:#1c2b42;
+  --muted:#687384;
 }
 
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
 
-html {
-  scroll-behavior: smooth;
+header{
+  background:#050608;
+  color:white;
+  padding:18px 20px;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+.header-inner{
+  max-width:760px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-/* HEADER */
-
-header {
-  background: #050608;
-  color: white;
-  padding: 20px;
+.logo{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
 }
 
-.header-inner {
-  max-width: 760px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.logo span{color:var(--red)}
+
+.status{
+  color:#aaa;
+  font-size:13px;
 }
 
-.logo-small {
-  font-size: 18px;
-  font-weight: 900;
-  letter-spacing: 1px;
+.status.active{color:#55dc95}
+
+.container{
+  max-width:760px;
+  margin:auto;
+  padding:60px 20px;
 }
 
-.logo-small span {
-  color: var(--red);
+.hero{
+  background:var(--navy);
+  color:white;
+  padding:60px 45px;
+  border-radius:42px;
+  margin-bottom:35px;
 }
 
-.admin-status {
-  font-size: 13px;
-  color: #aeb7c5;
+.hero h1{
+  margin:0;
+  font-size:62px;
+  font-weight:900;
 }
 
-.admin-status.active {
-  color: #54dc94;
+.hero h1 span{color:var(--red)}
+
+.hero p{
+  margin:12px 0 0;
+  font-size:23px;
+  line-height:1.4;
 }
 
-/* MAIN */
-
-.container {
-  max-width: 760px;
-  margin: auto;
-  padding: 80px 22px;
+.search-box{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
 }
 
-/* HERO */
-
-.hero {
-  background: var(--navy);
-  color: white;
-  border-radius: 48px;
-  padding: 70px 62px;
-  margin-bottom: 42px;
-  box-shadow: 0 15px 40px rgba(18, 36, 62, 0.15);
+.search-box input,
+.admin-panel input,
+.admin-login input{
+  width:100%;
+  padding:16px;
+  border:2px solid var(--border);
+  border-radius:14px;
+  font-size:17px;
+  outline:none;
 }
 
-.hero h1 {
-  margin: 0;
-  font-size: 64px;
-  letter-spacing: -3px;
-  font-weight: 900;
+.search-box input:focus,
+.admin-panel input:focus,
+.admin-login input:focus{
+  border-color:var(--navy);
 }
 
-.hero h1 span {
-  color: var(--red);
+.search-box input{
+  height:85px;
+  border-radius:22px;
+  font-size:19px;
 }
 
-.hero p {
-  margin: 16px 0 0;
-  font-size: 25px;
-  line-height: 1.35;
-  color: #eef1f5;
-  max-width: 460px;
+button{
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
 }
 
-/* SEARCH */
-
-.search-box {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.search-btn{
+  height:80px;
+  border-radius:22px;
+  background:var(--red);
+  color:white;
+  font-size:23px;
 }
 
-.search-box input {
-  width: 100%;
-  height: 105px;
-  border-radius: 26px;
-  border: 2px solid var(--border);
-  background: rgba(255,255,255,.75);
-  padding: 0 38px;
-  font-size: 26px;
-  color: var(--text);
-  outline: none;
+.loading{
+  display:none;
+  text-align:center;
+  padding:40px;
 }
 
-.search-box input:focus {
-  border-color: var(--navy);
+.spinner{
+  width:45px;
+  height:45px;
+  margin:auto auto 15px;
+  border:5px solid #ccc;
+  border-top-color:var(--red);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
 }
 
-.search-box button {
-  height: 108px;
-  border: none;
-  border-radius: 26px;
-  background: var(--red);
-  color: white;
-  font-size: 27px;
-  font-weight: 800;
-  cursor: pointer;
+@keyframes spin{
+  to{transform:rotate(360deg)}
 }
 
-.search-box button:hover {
-  opacity: .92;
+#results{
+  display:none;
 }
 
-.prototype {
-  margin-top: 45px;
-  color: #607086;
-  font-size: 23px;
+.not-found{
+  display:none;
+  background:white;
+  border-radius:20px;
+  text-align:center;
+  padding:30px;
+  margin-top:25px;
 }
 
-/* LOADING */
-
-.loading {
-  display: none;
-  text-align: center;
-  padding: 60px 20px;
+.card{
+  background:white;
+  padding:25px;
+  border-radius:24px;
+  margin-top:25px;
 }
 
-.spinner {
-  width: 52px;
-  height: 52px;
-  margin: auto auto 18px;
-  border: 5px solid #c8d0dc;
-  border-top-color: var(--red);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
+.code{
+  font-size:35px;
+  font-weight:900;
+  color:var(--navy);
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.name{
+  font-size:21px;
+  margin-top:6px;
 }
 
-/* NOT FOUND */
-
-.not-found {
-  display: none;
-  background: white;
-  border-radius: 25px;
-  padding: 45px 25px;
-  text-align: center;
-  margin-top: 30px;
-  border: 1px solid var(--border);
+.preview{
+  height:120px;
+  border-radius:18px;
+  margin:20px 0;
+  border:1px solid #ddd;
 }
 
-.not-found h2 {
-  color: var(--navy);
-  margin-top: 0;
+.info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
 
-/* RESULTS */
-
-#results {
-  display: none;
-  margin-top: 30px;
+.info-box{
+  background:#f1f3f6;
+  padding:14px;
+  border-radius:12px;
 }
 
-.result-card {
-  background: white;
-  border-radius: 28px;
-  padding: 28px;
-  margin-bottom: 20px;
-  border: 1px solid var(--border);
+.info-box small{
+  display:block;
+  color:var(--muted);
+  margin-bottom:5px;
 }
 
-.result-code {
-  font-size: 38px;
-  font-weight: 900;
-  color: var(--navy);
+.qty-box{
+  margin:25px 0;
+  padding:20px;
+  background:#f1f3f6;
+  border-radius:16px;
 }
 
-.result-name {
-  font-size: 23px;
-  margin-top: 7px;
+.qty-box label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:10px;
 }
 
-.color-preview {
-  height: 110px;
-  border-radius: 18px;
-  margin: 24px 0;
-  border: 1px solid rgba(0,0,0,.1);
+.qty-box input{
+  width:100%;
+  padding:15px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  font-size:20px;
 }
 
-.details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.tinter{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 0;
+  border-bottom:1px solid #ddd;
 }
 
-.detail {
-  background: #f1f3f6;
-  border-radius: 14px;
-  padding: 16px;
+.grams{
+  color:var(--red);
+  font-weight:bold;
 }
 
-.detail small {
-  display: block;
-  color: var(--muted);
-  margin-bottom: 6px;
-  font-weight: bold;
-}
-
-.formula-title {
-  margin-top: 28px;
-  font-size: 23px;
-  color: var(--navy);
-}
-
-.tinter-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid #d9dfe8;
-}
-
-.grams {
-  font-weight: 900;
-  color: var(--red);
-}
-
-/* ADMIN */
-
-.admin-button {
-  margin-top: 50px;
-  background: transparent;
-  color: var(--navy);
-  border: 2px solid var(--navy);
-  border-radius: 15px;
-  padding: 16px 25px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+.admin-button{
+  margin-top:45px;
+  padding:15px 22px;
+  border:2px solid var(--navy);
+  background:transparent;
+  color:var(--navy);
+  border-radius:12px;
 }
 
 .admin-login,
-.admin-panel {
-  display: none;
-  margin-top: 25px;
-  background: white;
-  border-radius: 25px;
-  padding: 30px;
-  border: 1px solid var(--border);
+.admin-panel{
+  display:none;
+  background:white;
+  padding:25px;
+  border-radius:22px;
+  margin-top:25px;
 }
 
-.admin-login.show,
-.admin-panel.show {
-  display: block;
-}
+.show{display:block}
 
-.admin-panel h2,
-.admin-login h2 {
-  margin-top: 0;
-  color: var(--navy);
-}
-
-.admin-login input,
-.admin-panel input {
-  width: 100%;
-  height: 55px;
-  padding: 0 15px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-size: 16px;
-  margin-top: 10px;
-}
-
-.admin-panel label {
-  display: block;
-  margin-top: 20px;
-  font-weight: bold;
-  color: var(--navy);
+.admin-panel label{
+  display:block;
+  margin-top:18px;
+  font-weight:bold;
 }
 
 .admin-panel button,
-.admin-login button {
-  margin-top: 15px;
-  padding: 14px 20px;
-  border-radius: 12px;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
+.admin-login button{
+  margin-top:15px;
+  padding:13px 18px;
+  border-radius:10px;
 }
 
-.save-btn {
-  background: var(--red);
-  color: white;
+.save-btn{
+  background:var(--red);
+  color:white;
 }
 
-.add-btn {
-  background: var(--navy);
-  color: white;
+.add-btn,
+.edit-btn{
+  background:var(--navy);
+  color:white;
 }
 
-.lock-btn {
-  background: #555;
-  color: white;
+.delete-btn{
+  background:var(--red);
+  color:white;
 }
 
-.backup-btn {
-  background: #3c6ed8;
-  color: white;
+.lock-btn{
+  background:#555;
+  color:white;
 }
 
-.component-row {
-  display: grid;
-  grid-template-columns: 1fr 120px 50px;
-  gap: 8px;
-  margin-top: 8px;
+.component-row{
+  display:grid;
+  grid-template-columns:1fr 110px 45px;
+  gap:8px;
+  margin-top:8px;
 }
 
-.component-row input {
-  margin-top: 0;
+.component-row input{
+  margin:0;
 }
 
-.remove {
-  background: #e9edf2;
-  color: #c52231;
+.remove-btn{
+  background:#eee;
+  color:var(--red);
 }
 
-.saved-formula {
-  margin-top: 12px;
-  padding: 18px;
-  border-radius: 15px;
-  background: #f0f2f5;
+.saved-formula{
+  margin-top:12px;
+  padding:15px;
+  background:#f1f3f6;
+  border-radius:12px;
 }
 
-.saved-formula strong {
-  color: var(--navy);
+.saved-actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
 }
 
-.saved-formula small {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
+.toast{
+  display:none;
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--navy);
+  color:white;
+  padding:14px 20px;
+  border-radius:10px;
+  z-index:100;
 }
 
-.saved-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.edit-btn {
-  background: var(--navy);
-  color: white;
-}
-
-.delete-btn {
-  background: var(--red);
-  color: white;
-}
-
-.empty-message {
-  color: var(--muted);
-}
-
-.backup-section {
-  margin-top: 35px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
-}
-
-.file-label {
-  display: inline-block;
-  background: var(--navy);
-  color: white;
-  padding: 14px 20px;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 15px;
-}
-
-.file-label input {
-  display: none;
-}
-
-/* TOAST */
-
-.toast {
-  display: none;
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--navy);
-  color: white;
-  padding: 15px 22px;
-  border-radius: 12px;
-  z-index: 100;
-  box-shadow: 0 8px 30px rgba(0,0,0,.25);
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-  .container {
-    padding: 60px 20px;
-  }
-
-  .hero {
-    padding: 55px 38px;
-    border-radius: 40px;
-  }
-
-  .hero h1 {
-    font-size: 52px;
-  }
-
-  .hero p {
-    font-size: 21px;
-  }
-
-  .search-box input {
-    height: 90px;
-    font-size: 19px;
-    padding: 0 25px;
-  }
-
-  .search-box button {
-    height: 90px;
-    font-size: 24px;
-  }
-
-  .details {
-    grid-template-columns: 1fr;
-  }
-
-  .component-row {
-    grid-template-columns: 1fr 90px 45px;
-  }
-
-  .saved-formula {
-    padding: 15px;
-  }
-
+@media(max-width:600px){
+  .hero{padding:45px 30px}
+  .hero h1{font-size:52px}
+  .info{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -489,71 +342,38 @@ header {
 
 <header>
   <div class="header-inner">
-
-    <div class="logo-small">
-      HILE<span>X</span> FORMULA
-    </div>
-
-    <div id="adminStatus" class="admin-status">
-      Public Mode
-    </div>
-
+    <div class="logo">HILE<span>X</span> FORMULA</div>
+    <div id="adminStatus" class="status">Public Mode</div>
   </div>
 </header>
 
 <main class="container">
 
   <section class="hero">
-
-    <h1>
-      HILE<span>X</span>
-    </h1>
-
-    <p>
-      Automotive Paint Formula<br>
-      System
-    </p>
-
+    <h1>HILE<span>X</span></h1>
+    <p>Automotive Paint Formula<br>System</p>
   </section>
 
   <section class="search-box">
-
     <input
       id="searchInput"
-      type="text"
-      placeholder="Search color code, car brand or color..."
-      onkeydown="if(event.key === 'Enter') searchFormula()"
+      placeholder="Search paint code, car brand, color or shade..."
+      onkeydown="if(event.key==='Enter')searchFormula()"
     >
 
-    <button onclick="searchFormula()">
+    <button class="search-btn" onclick="searchFormula()">
       Search
     </button>
-
   </section>
 
-  <div class="prototype">
-    HILEX Formula System
-  </div>
-
   <div id="loading" class="loading">
-
     <div class="spinner"></div>
-
-    <strong>
-      Searching HILEX Formula System...
-    </strong>
-
+    <strong>Searching HILEX formulas...</strong>
   </div>
 
   <div id="notFound" class="not-found">
-
     <h2>Search not found</h2>
-
-    <p>
-      No formula matches your search. Check the paint code,
-      car brand or color name and try again.
-    </p>
-
+    <p>No formula matches your search.</p>
   </div>
 
   <div id="results"></div>
@@ -566,15 +386,11 @@ header {
 
     <h2>Admin Access</h2>
 
-    <p>
-      Enter your password to add, edit or delete HILEX formulas.
-    </p>
-
     <input
       id="adminPassword"
       type="password"
-      placeholder="Admin password"
-      onkeydown="if(event.key === 'Enter') loginAdmin()"
+      placeholder="Enter password"
+      onkeydown="if(event.key==='Enter')loginAdmin()"
     >
 
     <button class="save-btn" onclick="loginAdmin()">
@@ -591,21 +407,36 @@ header {
     <input id="fCode" placeholder="Example: H757">
 
     <label>Color Name</label>
-    <input id="fName" placeholder="Example: Light Blue">
+    <input id="fName" placeholder="Example: Blue">
 
-    <label>Car Brand / Make</label>
+    <label>Color Shade</label>
+    <input
+      id="fShade"
+      placeholder="Example: Light Metallic Blue"
+    >
+
+    <label>Car Brand</label>
     <input id="fCar" placeholder="Example: Toyota">
 
     <label>Color Group</label>
     <input id="fGroup" placeholder="Example: Metallic">
 
-    <label>Formula Size</label>
-    <input id="fSize" placeholder="Example: 1 Litre">
+    <label>Original Formula Quantity (grams)</label>
+    <input
+      id="fQuantity"
+      type="number"
+      value="1000"
+      min="1"
+    >
 
-    <label>Color Preview</label>
-    <input id="fColor" type="color" value="#4d8fd8">
+    <label>Color Tint / Shade Preview</label>
+    <input
+      id="fColor"
+      type="color"
+      value="#4d8fd8"
+    >
 
-    <h3>Tinters and Measurements</h3>
+    <h3>Tinters & Measurements</h3>
 
     <div id="componentList"></div>
 
@@ -623,36 +454,9 @@ header {
       Lock Admin
     </button>
 
-    <h3 style="margin-top:40px">
-      Saved Formulas
-    </h3>
+    <h3>Saved Formulas</h3>
 
     <div id="savedList"></div>
-
-    <div class="backup-section">
-
-      <h3>Formula Backup</h3>
-
-      <p>
-        Export your formulas as a backup file and import them later.
-      </p>
-
-      <button class="backup-btn" onclick="exportBackup()">
-        Export All Formulas
-      </button>
-
-      <br>
-
-      <label class="file-label">
-        Import Formula Backup
-        <input
-          type="file"
-          accept=".json"
-          onchange="importBackup(event)"
-        >
-      </label>
-
-    </div>
 
   </section>
 
@@ -662,70 +466,36 @@ header {
 
 <script>
 
-/* ==================================
-   HILEX ADMIN PASSWORD
-================================== */
-
 const ADMIN_PASSWORD = "50649422";
-
-
-/* ==================================
-   DATABASE SETTINGS
-================================== */
-
-const STORAGE_KEY = "HILEX_FORMULAS_V1";
+const STORAGE_KEY = "HILEX_FORMULAS";
 
 let adminUnlocked = false;
 let editingId = null;
 
-
-/* ==================================
-   GET DATABASE
-================================== */
-
-function getDatabase() {
-
-  try {
-
+function getDatabase(){
+  try{
     return JSON.parse(
       localStorage.getItem(STORAGE_KEY) || "[]"
     );
-
-  } catch (error) {
-
+  }catch{
     return [];
-
   }
-
 }
 
-
-/* ==================================
-   SAVE DATABASE
-================================== */
-
-function saveDatabase(data) {
-
+function saveDatabase(data){
   localStorage.setItem(
     STORAGE_KEY,
     JSON.stringify(data)
   );
-
 }
 
-
-/* ==================================
-   SEARCH FORMULAS
-================================== */
-
-function searchFormula() {
+function searchFormula(){
 
   const query =
-    document
-      .getElementById("searchInput")
-      .value
-      .trim()
-      .toLowerCase();
+    document.getElementById("searchInput")
+    .value
+    .trim()
+    .toLowerCase();
 
   const loading =
     document.getElementById("loading");
@@ -736,1243 +506,602 @@ function searchFormula() {
   const notFound =
     document.getElementById("notFound");
 
+  loading.style.display = "block";
   results.style.display = "none";
   notFound.style.display = "none";
-  loading.style.display = "block";
 
+  setTimeout(function(){
 
-  setTimeout(function() {
+    const database = getDatabase();
 
-    const database =
-      getDatabase();
+    const matches = database.filter(function(formula){
 
-    const matches =
-      database.filter(function(formula) {
+      return (
+        formula.code.toLowerCase().includes(query) ||
+        formula.name.toLowerCase().includes(query) ||
+        formula.shade.toLowerCase().includes(query) ||
+        formula.car.toLowerCase().includes(query) ||
+        formula.group.toLowerCase().includes(query)
+      );
 
-        return (
+    });
 
-          formula.code
-            .toLowerCase()
-            .includes(query)
+    loading.style.display = "none";
 
-          ||
-
-          formula.name
-            .toLowerCase()
-            .includes(query)
-
-          ||
-
-          formula.car
-            .toLowerCase()
-            .includes(query)
-
-          ||
-
-          formula.group
-            .toLowerCase()
-            .includes(query)
-
-        );
-
-      });
-
-
-    loading.style.display =
-      "none";
-
-
-    if (
-      matches.length === 0
-    ) {
-
-      notFound.style.display =
-        "block";
-
+    if(matches.length === 0){
+      notFound.style.display = "block";
       return;
-
     }
-
 
     showResults(matches);
 
-  }, 700);
-
+  },500);
 }
 
-
-/* ==================================
-   SHOW RESULTS
-================================== */
-
-function showResults(matches) {
+function showResults(matches){
 
   const results =
     document.getElementById("results");
 
   results.innerHTML = "";
 
-
-  matches.forEach(function(formula) {
+  matches.forEach(function(formula){
 
     let tinters = "";
 
+    (formula.components || []).forEach(
+      function(component,index){
 
-    if (
-      formula.components &&
-      formula.components.length > 0
-    ) {
+        tinters += `
+          <div class="tinter">
+            <strong>${escapeHTML(component.name)}</strong>
+            <span
+              class="grams"
+              id="formula-${formula.id}-${index}"
+            >
+              ${Number(component.amount).toFixed(2)} g
+            </span>
+          </div>
+        `;
 
-      formula.components.forEach(
-        function(component) {
-
-          tinters += `
-
-            <div class="tinter-row">
-
-              <strong>
-                ${escapeHTML(component.name)}
-              </strong>
-
-              <div class="grams">
-                ${escapeHTML(component.amount)}
-              </div>
-
-            </div>
-
-          `;
-
-        }
-      );
-
-    } else {
-
-      tinters = `
-        <p class="empty-message">
-          No tinter information added.
-        </p>
-      `;
-
-    }
-
+      }
+    );
 
     results.innerHTML += `
 
-      <section class="result-card">
+      <div class="card">
 
-        <div class="result-code">
+        <div class="code">
           ${escapeHTML(formula.code)}
         </div>
 
-        <div class="result-name">
+        <div class="name">
           ${escapeHTML(formula.name)}
         </div>
 
         <div
-          class="color-preview"
-          style="background:${escapeAttribute(formula.color)}"
+          class="preview"
+          style="background:${escapeHTML(formula.color)}"
         ></div>
 
-        <div class="details">
+        <div class="info">
 
-          <div class="detail">
+          <div class="info-box">
+            <small>COLOR SHADE</small>
+            <strong>${escapeHTML(formula.shade)}</strong>
+          </div>
 
+          <div class="info-box">
             <small>CAR BRAND</small>
-
-            <strong>
-              ${escapeHTML(formula.car)}
-            </strong>
-
+            <strong>${escapeHTML(formula.car)}</strong>
           </div>
 
-          <div class="detail">
-
+          <div class="info-box">
             <small>COLOR GROUP</small>
-
-            <strong>
-              ${escapeHTML(formula.group)}
-            </strong>
-
+            <strong>${escapeHTML(formula.group)}</strong>
           </div>
 
-          <div class="detail">
-
-            <small>FORMULA SIZE</small>
-
-            <strong>
-              ${escapeHTML(formula.size)}
-            </strong>
-
-          </div>
-
-          <div class="detail">
-
-            <small>HILEX CODE</small>
-
-            <strong>
-              ${escapeHTML(formula.code)}
-            </strong>
-
+          <div class="info-box">
+            <small>ORIGINAL FORMULA</small>
+            <strong>${formula.quantity} g</strong>
           </div>
 
         </div>
 
-        <h3 class="formula-title">
-          Tinters & Measurements
-        </h3>
+        <div class="qty-box">
 
-        ${tinters}
+          <label>
+            How much paint do you want? (grams)
+          </label>
 
-      </section>
+          <input
+            type="number"
+            min="1"
+            value="${formula.quantity}"
+            placeholder="Example: 200"
+            oninput="calculateFormula('${formula.id}',this.value)"
+          >
+
+          <p>
+            Your quantity:
+            <strong id="qty-${formula.id}">
+              ${formula.quantity} g
+            </strong>
+          </p>
+
+        </div>
+
+        <h3>Your Formula</h3>
+
+        ${tinters || "<p>No tinters added.</p>"}
+
+      </div>
 
     `;
 
   });
 
-
-  results.style.display =
-    "block";
-
+  results.style.display = "block";
 }
 
+function calculateFormula(formulaId,wantedQuantity){
 
-/* ==================================
-   ADMIN
-================================== */
+  const quantity = Number(wantedQuantity);
 
-function openAdmin() {
+  if(!quantity || quantity <= 0) return;
 
-  if (adminUnlocked) {
+  const formula =
+    getDatabase().find(
+      item => item.id === formulaId
+    );
+
+  if(!formula) return;
+
+  const multiplier =
+    quantity / Number(formula.quantity);
+
+  formula.components.forEach(
+    function(component,index){
+
+      const element =
+        document.getElementById(
+          `formula-${formula.id}-${index}`
+        );
+
+      if(element){
+
+        const result =
+          Number(component.amount) * multiplier;
+
+        element.textContent =
+          result.toFixed(2) + " g";
+
+      }
+
+    }
+  );
+
+  const qtyText =
+    document.getElementById(
+      `qty-${formula.id}`
+    );
+
+  if(qtyText){
+    qtyText.textContent =
+      quantity + " g";
+  }
+}
+
+function openAdmin(){
+
+  if(adminUnlocked){
 
     document
       .getElementById("adminPanel")
-      .classList
-      .add("show");
+      .classList.add("show");
 
-  } else {
+  }else{
 
     document
       .getElementById("adminLogin")
-      .classList
-      .add("show");
+      .classList.add("show");
 
   }
-
 }
 
-
-function loginAdmin() {
+function loginAdmin(){
 
   const password =
-    document
-      .getElementById("adminPassword")
-      .value;
+    document.getElementById("adminPassword").value;
 
-
-  if (
-    password === ADMIN_PASSWORD
-  ) {
+  if(password === ADMIN_PASSWORD){
 
     adminUnlocked = true;
 
-
     document
       .getElementById("adminLogin")
-      .classList
-      .remove("show");
-
+      .classList.remove("show");
 
     document
       .getElementById("adminPanel")
-      .classList
-      .add("show");
-
+      .classList.add("show");
 
     document
       .getElementById("adminStatus")
-      .textContent =
-      "Admin Mode";
-
+      .textContent = "Admin Mode";
 
     document
       .getElementById("adminStatus")
-      .classList
-      .add("active");
-
-
-    document
-      .getElementById("adminPassword")
-      .value =
-      "";
-
+      .classList.add("active");
 
     renderSavedList();
 
+    toast("Admin unlocked");
 
-    toast("Admin Mode unlocked");
-
-  } else {
+  }else{
 
     toast("Incorrect password");
 
   }
-
 }
 
-
-function logoutAdmin() {
+function logoutAdmin(){
 
   adminUnlocked = false;
 
-
   document
     .getElementById("adminPanel")
-    .classList
-    .remove("show");
-
+    .classList.remove("show");
 
   document
     .getElementById("adminStatus")
-    .textContent =
-    "Public Mode";
-
+    .textContent = "Public Mode";
 
   document
     .getElementById("adminStatus")
-    .classList
-    .remove("active");
+    .classList.remove("active");
 
-
-  toast("Admin Mode locked");
-
+  toast("Admin locked");
 }
 
-
-/* ==================================
-   ADD TINTER
-================================== */
-
-function addComponent(
-  name = "",
-  amount = ""
-) {
+function addComponent(name="",amount=""){
 
   const list =
-    document
-      .getElementById("componentList");
-
+    document.getElementById("componentList");
 
   const row =
     document.createElement("div");
 
-
-  row.className =
-    "component-row";
-
+  row.className = "component-row";
 
   row.innerHTML = `
-
     <input
       class="componentName"
       placeholder="Tinter name"
-      value="${escapeAttribute(name)}"
+      value="${escapeHTML(name)}"
     >
 
     <input
       class="componentAmount"
+      type="number"
+      step="0.01"
       placeholder="Grams"
-      value="${escapeAttribute(amount)}"
+      value="${amount}"
     >
 
     <button
       type="button"
-      class="remove"
+      class="remove-btn"
       onclick="this.parentElement.remove()"
     >
       ×
     </button>
-
   `;
 
-
   list.appendChild(row);
-
 }
 
+function saveFormula(){
 
-/* ==================================
-   SAVE FORMULA
-================================== */
-
-function saveFormula() {
-
-  if (!adminUnlocked) {
-
+  if(!adminUnlocked){
     toast("Admin access required");
-
     return;
-
   }
 
-
   const code =
-    document
-      .getElementById("fCode")
-      .value
-      .trim()
-      .toUpperCase();
-
+    document.getElementById("fCode")
+    .value.trim().toUpperCase();
 
   const name =
-    document
-      .getElementById("fName")
-      .value
-      .trim();
+    document.getElementById("fName")
+    .value.trim();
 
+  const shade =
+    document.getElementById("fShade")
+    .value.trim();
 
   const car =
-    document
-      .getElementById("fCar")
-      .value
-      .trim();
-
+    document.getElementById("fCar")
+    .value.trim();
 
   const group =
-    document
-      .getElementById("fGroup")
-      .value
-      .trim();
+    document.getElementById("fGroup")
+    .value.trim();
 
-
-  const size =
-    document
-      .getElementById("fSize")
-      .value
-      .trim();
-
+  const quantity =
+    Number(
+      document.getElementById("fQuantity").value
+    );
 
   const color =
-    document
-      .getElementById("fColor")
-      .value;
+    document.getElementById("fColor").value;
 
-
-  if (
-    !code ||
-    !name ||
-    !car
-  ) {
+  if(!code || !name || !car || !quantity){
 
     toast(
-      "Please enter paint code, color name and car brand"
+      "Please enter code, name, car brand and formula quantity"
     );
 
     return;
-
   }
-
 
   const components = [];
 
-
   document
     .querySelectorAll(".component-row")
-    .forEach(function(row) {
+    .forEach(function(row){
 
       const componentName =
-        row
-          .querySelector(".componentName")
-          .value
-          .trim();
-
+        row.querySelector(".componentName")
+        .value.trim();
 
       const componentAmount =
-        row
-          .querySelector(".componentAmount")
+        Number(
+          row.querySelector(".componentAmount")
           .value
-          .trim();
+        );
 
-
-      if (componentName) {
+      if(
+        componentName &&
+        !isNaN(componentAmount)
+      ){
 
         components.push({
-
-          name:
-            componentName,
-
-          amount:
-            componentAmount || "0 g"
-
+          name:componentName,
+          amount:componentAmount
         });
 
       }
 
     });
 
-
   const formula = {
 
     id:
       editingId ||
-      createId(),
+      Date.now().toString(),
 
-    code:
-      code,
-
-    name:
-      name,
-
-    car:
-      car,
-
-    group:
-      group ||
-      "Not specified",
-
-    size:
-      size ||
-      "Not specified",
-
-    color:
-      color,
-
-    components:
-      components,
-
-    updatedAt:
-      new Date().toISOString()
+    code:code,
+    name:name,
+    shade:shade || "Not specified",
+    car:car,
+    group:group || "Not specified",
+    quantity:quantity,
+    color:color,
+    components:components
 
   };
-
 
   let database =
     getDatabase();
 
-
-  if (editingId) {
+  if(editingId){
 
     const index =
       database.findIndex(
-        function(item) {
-          return item.id === editingId;
-        }
+        item => item.id === editingId
       );
 
-
-    if (index !== -1) {
-
-      database[index] =
-        formula;
-
+    if(index !== -1){
+      database[index] = formula;
     }
 
+    toast("Formula updated");
 
-    toast(
-      "Formula updated successfully"
-    );
+  }else{
 
-  } else {
+    database.push(formula);
 
-    database.push(
-      formula
-    );
-
-
-    toast(
-      "Formula saved successfully"
-    );
+    toast("Formula saved");
 
   }
 
-
-  saveDatabase(
-    database
-  );
-
+  saveDatabase(database);
 
   clearForm();
 
-
   renderSavedList();
-
 }
 
-
-/* ==================================
-   SAVED FORMULAS
-================================== */
-
-function renderSavedList() {
+function renderSavedList(){
 
   const list =
-    document
-      .getElementById("savedList");
-
+    document.getElementById("savedList");
 
   const database =
     getDatabase();
 
+  list.innerHTML = "";
 
-  list.innerHTML =
-    "";
+  if(database.length === 0){
 
+    list.innerHTML =
+      "<p>No formulas saved yet.</p>";
 
-  if (
-    database.length === 0
-  ) {
+    return;
+  }
 
-    list.innerHTML = `
-      <p class="empty-message">
-        No formulas saved yet.
-      </p>
+  database.forEach(function(formula){
+
+    list.innerHTML += `
+
+      <div class="saved-formula">
+
+        <strong>
+          ${escapeHTML(formula.code)}
+          —
+          ${escapeHTML(formula.name)}
+        </strong>
+
+        <br>
+
+        <small>
+          ${escapeHTML(formula.shade || "")}
+          •
+          ${escapeHTML(formula.car)}
+        </small>
+
+        <div class="saved-actions">
+
+          <button
+            class="edit-btn"
+            onclick="editFormula('${formula.id}')"
+          >
+            Edit
+          </button>
+
+          <button
+            class="delete-btn"
+            onclick="deleteFormula('${formula.id}')"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
     `;
 
-    return;
-
-  }
-
-
-  database
-    .slice()
-    .reverse()
-    .forEach(
-      function(formula) {
-
-        const item =
-          document.createElement("div");
-
-
-        item.className =
-          "saved-formula";
-
-
-        item.innerHTML = `
-
-          <strong>
-            ${escapeHTML(formula.code)}
-            —
-            ${escapeHTML(formula.name)}
-          </strong>
-
-          <small>
-            ${escapeHTML(formula.car)}
-            •
-            ${escapeHTML(formula.group)}
-          </small>
-
-          <div class="saved-actions">
-
-            <button
-              class="edit-btn"
-              onclick="editFormula('${formula.id}')"
-            >
-              Edit
-            </button>
-
-            <button
-              class="delete-btn"
-              onclick="deleteFormula('${formula.id}')"
-            >
-              Delete
-            </button>
-
-          </div>
-
-        `;
-
-
-        list.appendChild(
-          item
-        );
-
-      }
-    );
-
+  });
 }
 
-
-/* ==================================
-   EDIT FORMULA
-================================== */
-
-function editFormula(id) {
-
-  if (!adminUnlocked) {
-
-    toast(
-      "Admin access required"
-    );
-
-    return;
-
-  }
-
-
-  const database =
-    getDatabase();
-
+function editFormula(id){
 
   const formula =
-    database.find(
-      function(item) {
-        return item.id === id;
-      }
+    getDatabase().find(
+      item => item.id === id
     );
 
+  if(!formula) return;
 
-  if (!formula) {
+  editingId = formula.id;
 
-    toast(
-      "Formula not found"
-    );
-
-    return;
-
-  }
-
-
-  editingId =
-    formula.id;
-
-
-  document
-    .getElementById("fCode")
-    .value =
+  document.getElementById("fCode").value =
     formula.code;
 
-
-  document
-    .getElementById("fName")
-    .value =
+  document.getElementById("fName").value =
     formula.name;
 
+  document.getElementById("fShade").value =
+    formula.shade || "";
 
-  document
-    .getElementById("fCar")
-    .value =
+  document.getElementById("fCar").value =
     formula.car;
 
-
-  document
-    .getElementById("fGroup")
-    .value =
+  document.getElementById("fGroup").value =
     formula.group;
 
+  document.getElementById("fQuantity").value =
+    formula.quantity;
 
-  document
-    .getElementById("fSize")
-    .value =
-    formula.size;
+  document.getElementById("fColor").value =
+    formula.color || "#4d8fd8";
 
-
-  document
-    .getElementById("fColor")
-    .value =
-    formula.color ||
-    "#4d8fd8";
-
-
-  document
-    .getElementById("componentList")
-    .innerHTML =
+  document.getElementById("componentList").innerHTML =
     "";
 
+  (formula.components || []).forEach(
+    function(component){
 
-  if (
-    formula.components &&
-    formula.components.length
-  ) {
+      addComponent(
+        component.name,
+        component.amount
+      );
 
-    formula.components.forEach(
-      function(component) {
+    }
+  );
 
-        addComponent(
-          component.name,
-          component.amount
-        );
-
-      }
-    );
-
-  }
-
+  toast("Editing " + formula.code);
 
   document
     .getElementById("adminPanel")
     .scrollIntoView({
-      behavior:
-        "smooth"
+      behavior:"smooth"
     });
-
-
-  toast(
-    "Editing " +
-    formula.code
-  );
-
 }
 
+function deleteFormula(id){
 
-/* ==================================
-   DELETE FORMULA
-================================== */
+  if(!adminUnlocked) return;
 
-function deleteFormula(id) {
-
-  if (!adminUnlocked) {
-
-    return;
-
-  }
-
-
-  const confirmed =
-    confirm(
-      "Delete this formula permanently from this browser?"
-    );
-
-
-  if (!confirmed) {
-
-    return;
-
-  }
-
+  if(!confirm("Delete this formula?")) return;
 
   const database =
-    getDatabase()
-      .filter(
-        function(item) {
-          return item.id !== id;
-        }
-      );
+    getDatabase().filter(
+      item => item.id !== id
+    );
 
-
-  saveDatabase(
-    database
-  );
-
+  saveDatabase(database);
 
   renderSavedList();
 
-
-  toast(
-    "Formula deleted"
-  );
-
+  toast("Formula deleted");
 }
 
+function clearForm(){
 
-/* ==================================
-   CLEAR FORM
-================================== */
+  editingId = null;
 
-function clearForm() {
+  document.getElementById("fCode").value = "";
+  document.getElementById("fName").value = "";
+  document.getElementById("fShade").value = "";
+  document.getElementById("fCar").value = "";
+  document.getElementById("fGroup").value = "";
+  document.getElementById("fQuantity").value = "1000";
+  document.getElementById("fColor").value = "#4d8fd8";
 
-  editingId =
-    null;
-
-
-  document
-    .getElementById("fCode")
-    .value =
-    "";
-
-
-  document
-    .getElementById("fName")
-    .value =
-    "";
-
-
-  document
-    .getElementById("fCar")
-    .value =
-    "";
-
-
-  document
-    .getElementById("fGroup")
-    .value =
-    "";
-
-
-  document
-    .getElementById("fSize")
-    .value =
-    "";
-
-
-  document
-    .getElementById("fColor")
-    .value =
-    "#4d8fd8";
-
-
-  document
-    .getElementById("componentList")
-    .innerHTML =
-    "";
-
+  document.getElementById("componentList").innerHTML = "";
 }
-
-
-/* ==================================
-   EXPORT BACKUP
-================================== */
-
-function exportBackup() {
-
-  if (!adminUnlocked) {
-
-    toast(
-      "Admin access required"
-    );
-
-    return;
-
-  }
-
-
-  const database =
-    getDatabase();
-
-
-  const backup = {
-
-    application:
-      "HILEX Formula System",
-
-    version:
-      "1.0",
-
-    exportedAt:
-      new Date().toISOString(),
-
-    formulas:
-      database
-
-  };
-
-
-  const data =
-    JSON.stringify(
-      backup,
-      null,
-      2
-    );
-
-
-  const blob =
-    new Blob(
-      [data],
-      {
-        type:
-          "application/json"
-      }
-    );
-
-
-  const url =
-    URL.createObjectURL(
-      blob
-    );
-
-
-  const link =
-    document.createElement(
-      "a"
-    );
-
-
-  link.href =
-    url;
-
-
-  link.download =
-    "HILEX-Formula-Backup.json";
-
-
-  document.body.appendChild(
-    link
-  );
-
-
-  link.click();
-
-
-  document.body.removeChild(
-    link
-  );
-
-
-  URL.revokeObjectURL(
-    url
-  );
-
-
-  toast(
-    "Backup exported"
-  );
-
-}
-
-
-/* ==================================
-   IMPORT BACKUP
-================================== */
-
-function importBackup(event) {
-
-  if (!adminUnlocked) {
-
-    toast(
-      "Admin access required"
-    );
-
-    return;
-
-  }
-
-
-  const file =
-    event.target.files[0];
-
-
-  if (!file) {
-
-    return;
-
-  }
-
-
-  const reader =
-    new FileReader();
-
-
-  reader.onload =
-    function(e) {
-
-      try {
-
-        const imported =
-          JSON.parse(
-            e.target.result
-          );
-
-
-        let formulas;
-
-
-        if (
-          Array.isArray(
-            imported
-          )
-        ) {
-
-          formulas =
-            imported;
-
-        } else if (
-          Array.isArray(
-            imported.formulas
-          )
-        ) {
-
-          formulas =
-            imported.formulas;
-
-        } else {
-
-          throw new Error(
-            "Invalid backup"
-          );
-
-        }
-
-
-        const database =
-          getDatabase();
-
-
-        formulas.forEach(
-          function(formula) {
-
-            if (
-              !formula.id
-            ) {
-
-              formula.id =
-                createId();
-
-            }
-
-
-            const exists =
-              database.find(
-                function(item) {
-                  return item.id === formula.id;
-                }
-              );
-
-
-            if (!exists) {
-
-              database.push(
-                formula
-              );
-
-            }
-
-          }
-        );
-
-
-        saveDatabase(
-          database
-        );
-
-
-        renderSavedList();
-
-
-        toast(
-          "Backup imported successfully"
-        );
-
-      } catch (error) {
-
-        toast(
-          "Invalid backup file"
-        );
-
-      }
-
-    };
-
-
-  reader.readAsText(
-    file
-  );
-
-
-  event.target.value =
-    "";
-
-}
-
-
-/* ==================================
-   CREATE UNIQUE ID
-================================== */
-
-function createId() {
-
-  return (
-    Date.now()
-      .toString(36)
-    +
-    Math.random()
-      .toString(36)
-      .substring(2)
-  );
-
-}
-
-
-/* ==================================
-   TOAST MESSAGE
-================================== */
 
 let toastTimer;
 
-
-function toast(message) {
+function toast(message){
 
   const box =
-    document
-      .getElementById(
-        "toast"
-      );
+    document.getElementById("toast");
 
+  box.textContent = message;
+  box.style.display = "block";
 
-  box.textContent =
-    message;
+  clearTimeout(toastTimer);
 
+  toastTimer = setTimeout(function(){
 
-  box.style.display =
-    "block";
+    box.style.display = "none";
 
-
-  clearTimeout(
-    toastTimer
-  );
-
-
-  toastTimer =
-    setTimeout(
-      function() {
-
-        box.style.display =
-          "none";
-
-      },
-      2500
-    );
-
+  },2500);
 }
 
+function escapeHTML(value){
 
-/* ==================================
-   SECURITY / HTML ESCAPING
-================================== */
-
-function escapeHTML(value) {
-
-  return String(
-    value || ""
-  )
-
-    .replace(
-      /&/g,
-      "&amp;"
-    )
-
-    .replace(
-      /</g,
-      "&lt;"
-    )
-
-    .replace(
-      />/g,
-      "&gt;"
-    )
-
-    .replace(
-      /"/g,
-      "&quot;"
-    )
-
-    .replace(
-      /'/g,
-      "&#039;"
-    );
-
+  return String(value || "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
 }
-
-
-function escapeAttribute(value) {
-
-  return escapeHTML(
-    value
-  );
-
-}
-
-
-/* ==================================
-   START APPLICATION
-================================== */
 
 renderSavedList();
 
