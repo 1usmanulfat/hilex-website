@@ -1,8 +1,9 @@
-><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>HILEX Formula System</title>
 
 <style>
@@ -40,16 +41,19 @@ header{
 }
 
 .logo{
-  font-size:20px;
+  font-size:21px;
   font-weight:900;
   letter-spacing:1px;
 }
 
-.logo span{color:var(--red)}
+.logo span,
+.hero h1 span{
+  color:var(--red);
+}
 
 .status{
-  color:#aaa;
   font-size:13px;
+  color:#aaa;
 }
 
 .status.active{color:#55dc95}
@@ -74,8 +78,6 @@ header{
   font-weight:900;
 }
 
-.hero h1 span{color:var(--red)}
-
 .hero p{
   margin:12px 0 0;
   font-size:23px;
@@ -88,9 +90,7 @@ header{
   gap:15px;
 }
 
-.search-box input,
-.admin-panel input,
-.admin-login input{
+input{
   width:100%;
   padding:16px;
   border:2px solid var(--border);
@@ -99,11 +99,7 @@ header{
   outline:none;
 }
 
-.search-box input:focus,
-.admin-panel input:focus,
-.admin-login input:focus{
-  border-color:var(--navy);
-}
+input:focus{border-color:var(--navy)}
 
 .search-box input{
   height:85px;
@@ -145,20 +141,20 @@ button{
   to{transform:rotate(360deg)}
 }
 
-#results{
-  display:none;
-}
-
 .not-found{
   display:none;
   background:white;
   border-radius:20px;
-  text-align:center;
   padding:30px;
   margin-top:25px;
+  text-align:center;
 }
 
-.card{
+#results{display:none}
+
+.card,
+.admin-login,
+.admin-panel{
   background:white;
   padding:25px;
   border-radius:24px;
@@ -208,18 +204,11 @@ button{
   border-radius:16px;
 }
 
-.qty-box label{
+.qty-box label,
+.admin-panel label{
   display:block;
   font-weight:bold;
   margin-bottom:10px;
-}
-
-.qty-box input{
-  width:100%;
-  padding:15px;
-  border:2px solid var(--border);
-  border-radius:12px;
-  font-size:20px;
 }
 
 .tinter{
@@ -244,20 +233,12 @@ button{
 }
 
 .admin-login,
-.admin-panel{
-  display:none;
-  background:white;
-  padding:25px;
-  border-radius:22px;
-  margin-top:25px;
-}
+.admin-panel{display:none}
 
 .show{display:block}
 
 .admin-panel label{
-  display:block;
   margin-top:18px;
-  font-weight:bold;
 }
 
 .admin-panel button,
@@ -267,19 +248,16 @@ button{
   border-radius:10px;
 }
 
-.save-btn{
+.save-btn,
+.delete-btn{
   background:var(--red);
   color:white;
 }
 
 .add-btn,
-.edit-btn{
+.edit-btn,
+.backup-btn{
   background:var(--navy);
-  color:white;
-}
-
-.delete-btn{
-  background:var(--red);
   color:white;
 }
 
@@ -295,13 +273,31 @@ button{
   margin-top:8px;
 }
 
-.component-row input{
-  margin:0;
-}
-
 .remove-btn{
   background:#eee;
   color:var(--red);
+}
+
+.color-picker-box{
+  margin-top:10px;
+  background:#f1f3f6;
+  padding:20px;
+  border-radius:18px;
+}
+
+.color-picker-box input[type="color"]{
+  width:100%;
+  height:65px;
+  padding:5px;
+  cursor:pointer;
+}
+
+.admin-color-preview{
+  height:100px;
+  margin-top:15px;
+  border-radius:14px;
+  background:#4d8fd8;
+  border:2px solid #d5dbe4;
 }
 
 .saved-formula{
@@ -314,8 +310,28 @@ button{
 .saved-actions{
   display:flex;
   gap:8px;
+  flex-wrap:wrap;
   margin-top:10px;
 }
+
+.backup-section{
+  margin-top:35px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+
+.file-label{
+  display:inline-block;
+  margin-top:15px;
+  padding:13px 18px;
+  background:var(--navy);
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.file-label input{display:none}
 
 .toast{
   display:none;
@@ -334,6 +350,7 @@ button{
   .hero{padding:45px 30px}
   .hero h1{font-size:52px}
   .info{grid-template-columns:1fr}
+  .component-row{grid-template-columns:1fr 90px 45px}
 }
 </style>
 </head>
@@ -349,124 +366,131 @@ button{
 
 <main class="container">
 
-  <section class="hero">
-    <h1>HILE<span>X</span></h1>
-    <p>Automotive Paint Formula<br>System</p>
-  </section>
+<section class="hero">
+  <h1>HILE<span>X</span></h1>
+  <p>Automotive Paint Formula<br>System</p>
+</section>
 
-  <section class="search-box">
-    <input
-      id="searchInput"
-      placeholder="Search paint code, car brand, color or shade..."
-      onkeydown="if(event.key==='Enter')searchFormula()"
-    >
+<section class="search-box">
+  <input
+    id="searchInput"
+    placeholder="Search paint code, car brand, color or shade..."
+    onkeydown="if(event.key==='Enter')searchFormula()"
+  >
+  <button class="search-btn" onclick="searchFormula()">Search</button>
+</section>
 
-    <button class="search-btn" onclick="searchFormula()">
-      Search
-    </button>
-  </section>
+<div id="loading" class="loading">
+  <div class="spinner"></div>
+  <strong>Searching HILEX formulas...</strong>
+</div>
 
-  <div id="loading" class="loading">
-    <div class="spinner"></div>
-    <strong>Searching HILEX formulas...</strong>
-  </div>
+<div id="notFound" class="not-found">
+  <h2>Search not found</h2>
+  <p>No formula matches your search.</p>
+</div>
 
-  <div id="notFound" class="not-found">
-    <h2>Search not found</h2>
-    <p>No formula matches your search.</p>
-  </div>
+<div id="results"></div>
 
-  <div id="results"></div>
+<button class="admin-button" onclick="openAdmin()">
+  Admin Mode
+</button>
 
-  <button class="admin-button" onclick="openAdmin()">
-    Admin Mode
+<section id="adminLogin" class="admin-login">
+  <h2>Admin Access</h2>
+  <input
+    id="adminPassword"
+    type="password"
+    placeholder="Enter password"
+    onkeydown="if(event.key==='Enter')loginAdmin()"
+  >
+  <button class="save-btn" onclick="loginAdmin()">
+    Unlock Admin
   </button>
+</section>
 
-  <section id="adminLogin" class="admin-login">
+<section id="adminPanel" class="admin-panel">
 
-    <h2>Admin Access</h2>
+<h2>HILEX Formula Manager</h2>
 
-    <input
-      id="adminPassword"
-      type="password"
-      placeholder="Enter password"
-      onkeydown="if(event.key==='Enter')loginAdmin()"
-    >
+<label>Paint Code</label>
+<input id="fCode" placeholder="Example: H757">
 
-    <button class="save-btn" onclick="loginAdmin()">
-      Unlock Admin
-    </button>
+<label>Color Name</label>
+<input id="fName" placeholder="Example: Blue">
 
-  </section>
+<label>Color Shade Name</label>
+<input id="fShade" placeholder="Example: Light Metallic Blue">
 
-  <section id="adminPanel" class="admin-panel">
+<label>Car Brand</label>
+<input id="fCar" placeholder="Example: Toyota">
 
-    <h2>HILEX Formula Manager</h2>
+<label>Color Group</label>
+<input id="fGroup" placeholder="Example: Metallic">
 
-    <label>Paint Code</label>
-    <input id="fCode" placeholder="Example: H757">
+<label>Original Formula Quantity (grams)</label>
+<input id="fQuantity" type="number" value="1000" min="1">
 
-    <label>Color Name</label>
-    <input id="fName" placeholder="Example: Blue">
+<label>Choose Any Color Shade</label>
 
-    <label>Color Shade</label>
-    <input
-      id="fShade"
-      placeholder="Example: Light Metallic Blue"
-    >
+<div class="color-picker-box">
+  <input
+    id="fColor"
+    type="color"
+    value="#4d8fd8"
+    oninput="updateColorPreview()"
+  >
+  <div id="adminColorPreview" class="admin-color-preview"></div>
+</div>
 
-    <label>Car Brand</label>
-    <input id="fCar" placeholder="Example: Toyota">
+<h3>Tinters & Measurements</h3>
 
-    <label>Color Group</label>
-    <input id="fGroup" placeholder="Example: Metallic">
+<div id="componentList"></div>
 
-    <label>Original Formula Quantity (grams)</label>
-    <input
-      id="fQuantity"
-      type="number"
-      value="1000"
-      min="1"
-    >
+<button class="add-btn" onclick="addComponent()">
+  + Add Tinter
+</button>
 
-    <label>Color Tint / Shade Preview</label>
-    <input
-      id="fColor"
-      type="color"
-      value="#4d8fd8"
-    >
+<br>
 
-    <h3>Tinters & Measurements</h3>
+<button class="save-btn" onclick="saveFormula()">
+  Save Formula
+</button>
 
-    <div id="componentList"></div>
+<button class="lock-btn" onclick="logoutAdmin()">
+  Lock Admin
+</button>
 
-    <button class="add-btn" onclick="addComponent()">
-      + Add Tinter
-    </button>
+<h3>Saved Formulas</h3>
+<div id="savedList"></div>
 
-    <br>
+<div class="backup-section">
 
-    <button class="save-btn" onclick="saveFormula()">
-      Save Formula
-    </button>
+<h3>Formula Backup</h3>
 
-    <button class="lock-btn" onclick="logoutAdmin()">
-      Lock Admin
-    </button>
+<p>Export your formulas before changing devices or clearing browser data.</p>
 
-    <h3>Saved Formulas</h3>
+<button class="backup-btn" onclick="exportBackup()">
+  Export Formulas
+</button>
 
-    <div id="savedList"></div>
+<br>
 
-  </section>
+<label class="file-label">
+  Import Formula Backup
+  <input type="file" accept=".json" onchange="importBackup(event)">
+</label>
 
+</div>
+
+</section>
 </main>
 
 <div id="toast" class="toast"></div>
 
 <script>
 
-const ADMIN_PASSWORD = "50649422";
+const ADMIN_PASSWORD = "96550951217";
 const STORAGE_KEY = "HILEX_FORMULAS";
 
 let adminUnlocked = false;
@@ -474,114 +498,81 @@ let editingId = null;
 
 function getDatabase(){
   try{
-    return JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
   }catch{
     return [];
   }
 }
 
 function saveDatabase(data){
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(data)
-  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function updateColorPreview(){
+  document.getElementById("adminColorPreview").style.background =
+    document.getElementById("fColor").value;
 }
 
 function searchFormula(){
 
   const query =
-    document.getElementById("searchInput")
-    .value
-    .trim()
-    .toLowerCase();
+    document.getElementById("searchInput").value.trim().toLowerCase();
 
-  const loading =
-    document.getElementById("loading");
+  document.getElementById("loading").style.display = "block";
+  document.getElementById("results").style.display = "none";
+  document.getElementById("notFound").style.display = "none";
 
-  const results =
-    document.getElementById("results");
+  setTimeout(() => {
 
-  const notFound =
-    document.getElementById("notFound");
+    const matches = getDatabase().filter(formula =>
+      formula.code.toLowerCase().includes(query) ||
+      formula.name.toLowerCase().includes(query) ||
+      (formula.shade || "").toLowerCase().includes(query) ||
+      formula.car.toLowerCase().includes(query) ||
+      (formula.group || "").toLowerCase().includes(query)
+    );
 
-  loading.style.display = "block";
-  results.style.display = "none";
-  notFound.style.display = "none";
-
-  setTimeout(function(){
-
-    const database = getDatabase();
-
-    const matches = database.filter(function(formula){
-
-      return (
-        formula.code.toLowerCase().includes(query) ||
-        formula.name.toLowerCase().includes(query) ||
-        formula.shade.toLowerCase().includes(query) ||
-        formula.car.toLowerCase().includes(query) ||
-        formula.group.toLowerCase().includes(query)
-      );
-
-    });
-
-    loading.style.display = "none";
+    document.getElementById("loading").style.display = "none";
 
     if(matches.length === 0){
-      notFound.style.display = "block";
+      document.getElementById("notFound").style.display = "block";
       return;
     }
 
     showResults(matches);
 
-  },500);
+  }, 500);
 }
 
 function showResults(matches){
 
-  const results =
-    document.getElementById("results");
-
+  const results = document.getElementById("results");
   results.innerHTML = "";
 
-  matches.forEach(function(formula){
+  matches.forEach(formula => {
 
     let tinters = "";
 
-    (formula.components || []).forEach(
-      function(component,index){
-
-        tinters += `
-          <div class="tinter">
-            <strong>${escapeHTML(component.name)}</strong>
-            <span
-              class="grams"
-              id="formula-${formula.id}-${index}"
-            >
-              ${Number(component.amount).toFixed(2)} g
-            </span>
-          </div>
-        `;
-
-      }
-    );
+    (formula.components || []).forEach((component,index) => {
+      tinters += `
+        <div class="tinter">
+          <strong>${escapeHTML(component.name)}</strong>
+          <span class="grams" id="formula-${formula.id}-${index}">
+            ${Number(component.amount).toFixed(2)} g
+          </span>
+        </div>
+      `;
+    });
 
     results.innerHTML += `
-
       <div class="card">
 
-        <div class="code">
-          ${escapeHTML(formula.code)}
-        </div>
-
-        <div class="name">
-          ${escapeHTML(formula.name)}
-        </div>
+        <div class="code">${escapeHTML(formula.code)}</div>
+        <div class="name">${escapeHTML(formula.name)}</div>
 
         <div
           class="preview"
-          style="background:${escapeHTML(formula.color)}"
+          style="background:${escapeAttribute(formula.color)}"
         ></div>
 
         <div class="info">
@@ -610,35 +601,27 @@ function showResults(matches){
 
         <div class="qty-box">
 
-          <label>
-            How much paint do you want? (grams)
-          </label>
+          <label>How much paint do you want? (grams)</label>
 
           <input
             type="number"
             min="1"
             value="${formula.quantity}"
-            placeholder="Example: 200"
             oninput="calculateFormula('${formula.id}',this.value)"
           >
 
           <p>
             Your quantity:
-            <strong id="qty-${formula.id}">
-              ${formula.quantity} g
-            </strong>
+            <strong id="qty-${formula.id}">${formula.quantity} g</strong>
           </p>
 
         </div>
 
         <h3>Your Formula</h3>
-
         ${tinters || "<p>No tinters added.</p>"}
 
       </div>
-
     `;
-
   });
 
   results.style.display = "block";
@@ -650,62 +633,32 @@ function calculateFormula(formulaId,wantedQuantity){
 
   if(!quantity || quantity <= 0) return;
 
-  const formula =
-    getDatabase().find(
-      item => item.id === formulaId
-    );
+  const formula = getDatabase().find(item => item.id === formulaId);
 
   if(!formula) return;
 
-  const multiplier =
-    quantity / Number(formula.quantity);
+  const multiplier = quantity / Number(formula.quantity);
 
-  formula.components.forEach(
-    function(component,index){
+  formula.components.forEach((component,index) => {
 
-      const element =
-        document.getElementById(
-          `formula-${formula.id}-${index}`
-        );
+    const element =
+      document.getElementById(`formula-${formula.id}-${index}`);
 
-      if(element){
-
-        const result =
-          Number(component.amount) * multiplier;
-
-        element.textContent =
-          result.toFixed(2) + " g";
-
-      }
-
+    if(element){
+      element.textContent =
+        (Number(component.amount) * multiplier).toFixed(2) + " g";
     }
-  );
+  });
 
-  const qtyText =
-    document.getElementById(
-      `qty-${formula.id}`
-    );
-
-  if(qtyText){
-    qtyText.textContent =
-      quantity + " g";
-  }
+  document.getElementById(`qty-${formula.id}`).textContent =
+    quantity + " g";
 }
 
 function openAdmin(){
-
   if(adminUnlocked){
-
-    document
-      .getElementById("adminPanel")
-      .classList.add("show");
-
+    document.getElementById("adminPanel").classList.add("show");
   }else{
-
-    document
-      .getElementById("adminLogin")
-      .classList.add("show");
-
+    document.getElementById("adminLogin").classList.add("show");
   }
 }
 
@@ -718,30 +671,18 @@ function loginAdmin(){
 
     adminUnlocked = true;
 
-    document
-      .getElementById("adminLogin")
-      .classList.remove("show");
+    document.getElementById("adminLogin").classList.remove("show");
+    document.getElementById("adminPanel").classList.add("show");
 
-    document
-      .getElementById("adminPanel")
-      .classList.add("show");
-
-    document
-      .getElementById("adminStatus")
-      .textContent = "Admin Mode";
-
-    document
-      .getElementById("adminStatus")
-      .classList.add("active");
+    document.getElementById("adminStatus").textContent = "Admin Mode";
+    document.getElementById("adminStatus").classList.add("active");
 
     renderSavedList();
 
     toast("Admin unlocked");
 
   }else{
-
     toast("Incorrect password");
-
   }
 }
 
@@ -749,28 +690,17 @@ function logoutAdmin(){
 
   adminUnlocked = false;
 
-  document
-    .getElementById("adminPanel")
-    .classList.remove("show");
+  document.getElementById("adminPanel").classList.remove("show");
 
-  document
-    .getElementById("adminStatus")
-    .textContent = "Public Mode";
-
-  document
-    .getElementById("adminStatus")
-    .classList.remove("active");
+  document.getElementById("adminStatus").textContent = "Public Mode";
+  document.getElementById("adminStatus").classList.remove("active");
 
   toast("Admin locked");
 }
 
 function addComponent(name="",amount=""){
 
-  const list =
-    document.getElementById("componentList");
-
-  const row =
-    document.createElement("div");
+  const row = document.createElement("div");
 
   row.className = "component-row";
 
@@ -778,7 +708,7 @@ function addComponent(name="",amount=""){
     <input
       class="componentName"
       placeholder="Tinter name"
-      value="${escapeHTML(name)}"
+      value="${escapeAttribute(name)}"
     >
 
     <input
@@ -793,114 +723,65 @@ function addComponent(name="",amount=""){
       type="button"
       class="remove-btn"
       onclick="this.parentElement.remove()"
-    >
-      ×
-    </button>
+    >×</button>
   `;
 
-  list.appendChild(row);
+  document.getElementById("componentList").appendChild(row);
 }
 
 function saveFormula(){
 
-  if(!adminUnlocked){
-    toast("Admin access required");
-    return;
-  }
+  if(!adminUnlocked) return;
 
-  const code =
-    document.getElementById("fCode")
-    .value.trim().toUpperCase();
-
-  const name =
-    document.getElementById("fName")
-    .value.trim();
-
-  const shade =
-    document.getElementById("fShade")
-    .value.trim();
-
-  const car =
-    document.getElementById("fCar")
-    .value.trim();
-
-  const group =
-    document.getElementById("fGroup")
-    .value.trim();
-
-  const quantity =
-    Number(
-      document.getElementById("fQuantity").value
-    );
-
-  const color =
-    document.getElementById("fColor").value;
+  const code = document.getElementById("fCode").value.trim().toUpperCase();
+  const name = document.getElementById("fName").value.trim();
+  const shade = document.getElementById("fShade").value.trim();
+  const car = document.getElementById("fCar").value.trim();
+  const group = document.getElementById("fGroup").value.trim();
+  const quantity = Number(document.getElementById("fQuantity").value);
+  const color = document.getElementById("fColor").value;
 
   if(!code || !name || !car || !quantity){
-
-    toast(
-      "Please enter code, name, car brand and formula quantity"
-    );
-
+    toast("Please complete the required formula information");
     return;
   }
 
   const components = [];
 
-  document
-    .querySelectorAll(".component-row")
-    .forEach(function(row){
+  document.querySelectorAll(".component-row").forEach(row => {
 
-      const componentName =
-        row.querySelector(".componentName")
-        .value.trim();
+    const componentName =
+      row.querySelector(".componentName").value.trim();
 
-      const componentAmount =
-        Number(
-          row.querySelector(".componentAmount")
-          .value
-        );
+    const componentAmount =
+      Number(row.querySelector(".componentAmount").value);
 
-      if(
-        componentName &&
-        !isNaN(componentAmount)
-      ){
-
-        components.push({
-          name:componentName,
-          amount:componentAmount
-        });
-
-      }
-
-    });
+    if(componentName && !isNaN(componentAmount)){
+      components.push({
+        name:componentName,
+        amount:componentAmount
+      });
+    }
+  });
 
   const formula = {
-
-    id:
-      editingId ||
-      Date.now().toString(),
-
-    code:code,
-    name:name,
+    id: editingId || createId(),
+    code,
+    name,
     shade:shade || "Not specified",
-    car:car,
+    car,
     group:group || "Not specified",
-    quantity:quantity,
-    color:color,
-    components:components
-
+    quantity,
+    color,
+    components
   };
 
-  let database =
-    getDatabase();
+  let database = getDatabase();
 
   if(editingId){
 
     const index =
-      database.findIndex(
-        item => item.id === editingId
-      );
+      database.findIndex(item => item.id === editingId);
 
     if(index !== -1){
       database[index] = formula;
@@ -911,53 +792,41 @@ function saveFormula(){
   }else{
 
     database.push(formula);
-
     toast("Formula saved");
-
   }
 
   saveDatabase(database);
 
   clearForm();
-
   renderSavedList();
 }
 
 function renderSavedList(){
 
-  const list =
-    document.getElementById("savedList");
-
-  const database =
-    getDatabase();
+  const list = document.getElementById("savedList");
+  const database = getDatabase();
 
   list.innerHTML = "";
 
   if(database.length === 0){
-
-    list.innerHTML =
-      "<p>No formulas saved yet.</p>";
-
+    list.innerHTML = "<p>No formulas saved yet.</p>";
     return;
   }
 
-  database.forEach(function(formula){
+  database.forEach(formula => {
 
     list.innerHTML += `
-
       <div class="saved-formula">
 
         <strong>
-          ${escapeHTML(formula.code)}
-          —
+          ${escapeHTML(formula.code)} —
           ${escapeHTML(formula.name)}
         </strong>
 
         <br>
 
         <small>
-          ${escapeHTML(formula.shade || "")}
-          •
+          ${escapeHTML(formula.shade || "")} •
           ${escapeHTML(formula.car)}
         </small>
 
@@ -966,79 +835,52 @@ function renderSavedList(){
           <button
             class="edit-btn"
             onclick="editFormula('${formula.id}')"
-          >
-            Edit
-          </button>
+          >Edit</button>
 
           <button
             class="delete-btn"
             onclick="deleteFormula('${formula.id}')"
-          >
-            Delete
-          </button>
+          >Delete</button>
 
         </div>
 
       </div>
-
     `;
-
   });
 }
 
 function editFormula(id){
 
   const formula =
-    getDatabase().find(
-      item => item.id === id
-    );
+    getDatabase().find(item => item.id === id);
 
   if(!formula) return;
 
   editingId = formula.id;
 
-  document.getElementById("fCode").value =
-    formula.code;
-
-  document.getElementById("fName").value =
-    formula.name;
-
-  document.getElementById("fShade").value =
-    formula.shade || "";
-
-  document.getElementById("fCar").value =
-    formula.car;
-
-  document.getElementById("fGroup").value =
-    formula.group;
-
-  document.getElementById("fQuantity").value =
-    formula.quantity;
-
+  document.getElementById("fCode").value = formula.code;
+  document.getElementById("fName").value = formula.name;
+  document.getElementById("fShade").value = formula.shade || "";
+  document.getElementById("fCar").value = formula.car;
+  document.getElementById("fGroup").value = formula.group;
+  document.getElementById("fQuantity").value = formula.quantity;
   document.getElementById("fColor").value =
     formula.color || "#4d8fd8";
 
-  document.getElementById("componentList").innerHTML =
-    "";
+  document.getElementById("componentList").innerHTML = "";
 
-  (formula.components || []).forEach(
-    function(component){
+  (formula.components || []).forEach(component => {
+    addComponent(component.name, component.amount);
+  });
 
-      addComponent(
-        component.name,
-        component.amount
-      );
+  updateColorPreview();
 
-    }
-  );
+  window.scrollTo({
+    top:document.getElementById("adminPanel").offsetTop - 20,
+    behavior:"smooth"
+  });
 
   toast("Editing " + formula.code);
-
-  document
-    .getElementById("adminPanel")
-    .scrollIntoView({
-      behavior:"smooth"
-    });
 }
 
 function deleteFormula(id){
@@ -1048,12 +890,9 @@ function deleteFormula(id){
   if(!confirm("Delete this formula?")) return;
 
   const database =
-    getDatabase().filter(
-      item => item.id !== id
-    );
+    getDatabase().filter(item => item.id !== id);
 
   saveDatabase(database);
-
   renderSavedList();
 
   toast("Formula deleted");
@@ -1070,31 +909,78 @@ function clearForm(){
   document.getElementById("fGroup").value = "";
   document.getElementById("fQuantity").value = "1000";
   document.getElementById("fColor").value = "#4d8fd8";
-
   document.getElementById("componentList").innerHTML = "";
+
+  updateColorPreview();
 }
 
-let toastTimer;
+function exportBackup(){
 
-function toast(message){
+  const database = getDatabase();
 
-  const box =
-    document.getElementById("toast");
+  const blob = new Blob(
+    [JSON.stringify({
+      app:"HILEX Formula System",
+      formulas:database
+    },null,2)],
+    {type:"application/json"}
+  );
 
-  box.textContent = message;
-  box.style.display = "block";
+  const url = URL.createObjectURL(blob);
 
-  clearTimeout(toastTimer);
+  const link = document.createElement("a");
 
-  toastTimer = setTimeout(function(){
+  link.href = url;
+  link.download = "HILEX-Formula-Backup.json";
 
-    box.style.display = "none";
+  link.click();
 
-  },2500);
+  URL.revokeObjectURL(url);
+
+  toast("Formula backup exported");
+}
+
+function importBackup(event){
+
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    try{
+
+      const imported = JSON.parse(e.target.result);
+
+      const formulas =
+        imported.formulas || imported;
+
+      if(!Array.isArray(formulas)){
+        throw new Error();
+      }
+
+      saveDatabase(formulas);
+
+      renderSavedList();
+
+      toast("Backup imported successfully");
+
+    }catch{
+      toast("Invalid backup file");
+    }
+  };
+
+  reader.readAsText(file);
+}
+
+function createId(){
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2);
 }
 
 function escapeHTML(value){
-
   return String(value || "")
     .replace(/&/g,"&amp;")
     .replace(/</g,"&lt;")
@@ -1103,7 +989,28 @@ function escapeHTML(value){
     .replace(/'/g,"&#039;");
 }
 
+function escapeAttribute(value){
+  return escapeHTML(value);
+}
+
+let toastTimer;
+
+function toast(message){
+
+  const box = document.getElementById("toast");
+
+  box.textContent = message;
+  box.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    box.style.display = "none";
+  },2500);
+}
+
 renderSavedList();
+updateColorPreview();
 
 </script>
 
